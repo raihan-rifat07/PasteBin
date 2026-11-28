@@ -7,15 +7,18 @@
     <meta name="description" content="PasteBin: fast private pastes with end-to-end encryption, burn after read, revisions, a REST API and a CLI." />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="/css/style.css" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/gooey-toast@0.2.2/dist/styles.css" />
     <title>PasteBin</title>
-    <script type="importmap">
-    {
-      "imports": {
-        "gooey-toast": "https://esm.sh/gooey-toast@0.2.2"
-      }
-    }
-    </script>
+    <style>
+      /* gooey-toast fallback styles */
+      .gt-toaster{position:fixed;top:1rem;left:50%;transform:translateX(-50%);z-index:9999;display:flex;flex-direction:column;gap:.5rem;align-items:center;pointer-events:none}
+      .gt-toast{pointer-events:auto;padding:.75rem 1.25rem;border-radius:18px;background:#171717;color:#fff;font-size:.875rem;box-shadow:0 4px 24px rgba(0,0,0,.35);display:flex;align-items:center;gap:.5rem;min-width:220px;max-width:360px;animation:gt-in .2s ease}
+      .gt-toast.gt-error{background:#7f1d1d}
+      .gt-toast.gt-warning{background:#78350f}
+      .gt-toast.gt-info{background:#1e3a5f}
+      @keyframes gt-in{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+      .gt-bar{height:3px;background:rgba(255,255,255,.4);border-radius:2px;margin-top:.4rem;animation:gt-bar linear forwards}
+      @keyframes gt-bar{from{width:100%}to{width:0}}
+    </style>
   </head>
   <body>
     <div id="app"></div>
