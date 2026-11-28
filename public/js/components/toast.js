@@ -1,9 +1,9 @@
 import { toast as gooeyToast, mountToaster } from "gooey-toast";
 
-let mounted = false;
+let initialized = false;
 
 export function initToasts() {
-  if (mounted) return;
+  if (initialized) return;
 
   mountToaster({
     position: "top-center",
@@ -15,37 +15,25 @@ export function initToasts() {
     }
   });
 
-  mounted = true;
+  initialized = true;
 }
 
 export function toast(message, kind = "success") {
-  if (!mounted) initToasts();
-
-  const text = String(message ?? "");
+  initToasts();
 
   const options = {
-    description: text,
+    title: kind === "error" ? "Error" :
+           kind === "warning" ? "Warning" :
+           kind === "info" ? "Information" : "Success",
+    description: String(message),
     duration: kind === "error" ? 4200 : 2800,
     fill: "#171717",
     roundness: 18,
     timeoutIndicator: true
   };
 
-  switch (kind) {
-    case "error":
-      gooeyToast.error({ title: "Error", ...options });
-      break;
-
-    case "warning":
-      gooeyToast.warning({ title: "Warning", ...options });
-      break;
-
-    case "info":
-      gooeyToast.info({ title: "Information", ...options });
-      break;
-
-    default:
-      gooeyToast.success({ title: "Success", ...options });
-      break;
-  }
+  if (kind === "error") gooeyToast.error(options);
+  else if (kind === "warning") gooeyToast.warning(options);
+  else if (kind === "info") gooeyToast.info(options);
+  else gooeyToast.success(options);
 }
