@@ -27,7 +27,7 @@ app.use(express.static(PUBLIC_DIR, { index: false, maxAge: "1h" }));
 
 app.get("/api/v1", (req, res) => {
   return respond(res, {
-    name: "PasteNexus API",
+    name: "PasteBin API",
     version: VERSION,
     endpoints: [
       "POST   /api/v1/paste                       { content, title?, language?, visibility?, password?, burn_after_read?, expire?, slug? }",
@@ -73,7 +73,7 @@ app.get("*", (req, res) => {
 app.use((err, req, res, next) => {
   if (err && err.type === "entity.too.large") return respondError(res, 413, "PAYLOAD_TOO_LARGE", "Request body is too large.");
   if (err && err.type === "entity.parse.failed") return respondError(res, 400, "BAD_JSON", "Request body is not valid JSON.");
-  console.error("[pastenexus] unhandled error:", err);
+  console.error("[pastebin] unhandled error:", err);
   return respondError(res, 500, "INTERNAL_ERROR", "Something went wrong.");
 });
 

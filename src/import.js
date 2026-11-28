@@ -3,7 +3,7 @@
 const { parseExternalPasteId } = require("./helpers");
 const { createPaste, ValidationError, UpstreamError } = require("./paste-service");
 
-const UA = "PasteNexus/2.0 (+self-hosted paste import)";
+const UA = "PasteBin/2.0 (+self-hosted paste import)";
 
 async function importFromExternal({ source, visibility, expire, privileged }) {
   const id = parseExternalPasteId(source);
