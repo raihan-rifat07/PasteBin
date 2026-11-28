@@ -3,7 +3,7 @@
 const { respondError, safeEqual } = require("../helpers");
 
 function configuredKey() {
-  return process.env.PASTENEXUS_API_KEY || "";
+  return process.env.PASTEBIN_API_KEY || "";
 }
 
 function hasValidKey(req) {
