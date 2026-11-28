@@ -32,12 +32,12 @@ export function mountNavbar(host) {
   const brand = h("a", {
     href: "/",
     class: "brand",
-    "aria-label": "PasteNexus home",
+    "aria-label": "PasteBin home",
     onclick: (event) => {
       event.preventDefault();
       navigate("/");
     },
-  }, icon("clipboard", 18), h("span", { class: "brand-name" }, "PasteNexus"));
+  }, icon("clipboard", 18), h("span", { class: "brand-name" }, "PasteBin"));
 
   function paintTheme() {
     themeButton.replaceChildren(icon(THEME_ICON[currentTheme()] || "monitor", 15));
