@@ -1,0 +1,17 @@
+services:
+  pastenexus:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - DATA_DIR=/app/data
+      - PASTENEXUS_API_KEY=${PASTENEXUS_API_KEY:-}
+      - PASTEBIN_DEV_KEY=${PASTEBIN_DEV_KEY:-}
+    volumes:
+      - pastenexus-data:/app/data
+    restart: unless-stopped
+
+volumes:
+  pastenexus-data:

@@ -1,0 +1,27 @@
+{
+  "name": "pastenexus",
+  "version": "2.0.0",
+  "description": "Self-hosted pastebin with end-to-end encryption, burn-after-read, revisions, forks, a REST API, a CLI and a pastebin.com bridge",
+  "main": "server.js",
+  "bin": {
+    "pastenexus": "cli/pastenexus.js"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "cli": "node cli/pastenexus.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.3.0",
+    "compression": "^1.7.4",
+    "cors": "^2.8.5",
+    "express": "^4.19.0",
+    "express-rate-limit": "^7.4.0"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": ["pastebin", "paste", "encryption", "cli", "api", "vercel"],
+  "author": "raihan07",
+  "license": "MIT"
+}
