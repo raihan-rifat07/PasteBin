@@ -19,12 +19,15 @@ export function initToasts() {
 }
 
 export function toast(message, kind = "success") {
-  initToasts();
+  if (!initialized) initToasts();
 
   const options = {
-    title: kind === "error" ? "Error" :
-           kind === "warning" ? "Warning" :
-           kind === "info" ? "Information" : "Success",
+    title: {
+      success: "Success",
+      error: "Error",
+      warning: "Warning",
+      info: "Information"
+    }[kind] || "Notification",
     description: String(message),
     duration: kind === "error" ? 4200 : 2800,
     fill: "#171717",
@@ -32,8 +35,13 @@ export function toast(message, kind = "success") {
     timeoutIndicator: true
   };
 
-  if (kind === "error") gooeyToast.error(options);
-  else if (kind === "warning") gooeyToast.warning(options);
-  else if (kind === "info") gooeyToast.info(options);
-  else gooeyToast.success(options);
+  if (kind === "error") {
+    gooeyToast.error(options);
+  } else if (kind === "warning") {
+    gooeyToast.warning(options);
+  } else if (kind === "info") {
+    gooeyToast.info(options);
+  } else {
+    gooeyToast.success(options);
+  }
 }
