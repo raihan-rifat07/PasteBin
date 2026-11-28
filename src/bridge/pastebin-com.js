@@ -1,7 +1,7 @@
 "use strict";
 
 const API = "https://pastebin.com/api";
-const UA = "PasteNexus/2.0 (+pastebin.com bridge)";
+const UA = "PasteBin/2.0 (+pastebin.com bridge)";
 
 class BridgeError extends Error {
   constructor(message, status) {
