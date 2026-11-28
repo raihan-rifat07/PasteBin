@@ -54,7 +54,7 @@ export async function homeView(outlet) {
 
   const recent = h("section", { class: "recent" });
   const hero = h("section", { class: "hero" },
-    h("h1", null, icon("zap", 26), h("span", { class: "grad" }, "PasteNexus")),
+    h("h1", null, icon("zap", 26), h("span", { class: "grad" }, "PasteBin")),
     h("p", null, "Fast, private pastes with end-to-end encryption, burn-after-read and a full API + CLI."),
     h("div", { class: "chips" },
       h("span", { class: "chip" }, icon("lock", 12), "E2E encryption"),

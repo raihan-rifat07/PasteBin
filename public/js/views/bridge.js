@@ -116,7 +116,7 @@ export async function bridgeView(outlet) {
             showError(cause);
           }
         } }, icon("code", 15), "Fetch raw"),
-        h("button", { type: "button", class: "ghost", onclick: () => importItem({ id: idOf() }) }, icon("download", 14), "Import into PasteNexus")));
+        h("button", { type: "button", class: "ghost", onclick: () => importItem({ id: idOf() }) }, icon("download", 14), "Import into PasteBin")));
   }
 
   function trendsPanel() {

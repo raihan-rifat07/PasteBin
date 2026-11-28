@@ -117,7 +117,7 @@ export async function accountView(outlet) {
           saveSettings({ apiKey: apiKey.value.trim() });
           toast("Settings saved");
         } }, icon("check", 15), "Save API key"),
-        h("button", { type: "button", class: "ghost", onclick: () => saveFile("pastenexus-history.json", JSON.stringify(getHistory(), null, 2)) }, icon("download", 14), "export history"),
+        h("button", { type: "button", class: "ghost", onclick: () => saveFile("pastebin-history.json", JSON.stringify(getHistory(), null, 2)) }, icon("download", 14), "export history"),
         h("button", { type: "button", class: "ghost", onclick: () => importInput.click() }, icon("upload", 14), "import history"),
         h("button", { type: "button", class: "ghost danger", onclick: () => {
           if (!window.confirm("Forget all locally stored pastes and delete tokens?")) return;

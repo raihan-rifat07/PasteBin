@@ -46,8 +46,8 @@ export async function docsView(outlet) {
       endpoint("POST", "/api/v1/bridge/pastebin/*", "paste, login, pastes, user, delete, raw, trends")),
     h("section", { class: "card" },
       h("h2", null, "Command line"),
-      code(`npm i -g pastenexus\npastenexus config set server ${origin}\necho "hello" | pastenexus new -t Hello -x 1d\npastenexus new -f ./notes.md --encrypt\npastenexus get <id> --key <key>\npastenexus ui`),
-      h("p", { class: "muted small" }, "Run pastenexus help for every command. Run pastenexus ui for the interactive menu.")),
+      code(`npm i -g pastebin\npastebin config set server ${origin}\necho "hello" | pastebin new -t Hello -x 1d\npastebin new -f ./notes.md --encrypt\npastebin get <id> --key <key>\npastebin ui`),
+      h("p", { class: "muted small" }, "Run pastebin help for every command. Run pastebin ui for the interactive menu.")),
     h("section", { class: "card" },
       h("h2", null, "End-to-end encryption"),
       h("p", { class: "muted" }, "Encrypted pastes use AES-256-GCM with a PBKDF2 key derived in your browser or CLI. The server only stores the ciphertext, and the key travels in the URL fragment (#key=…), which browsers never send to servers.")));
