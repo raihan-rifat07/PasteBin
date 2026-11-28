@@ -2,6 +2,7 @@ import { h } from "./lib/dom.js";
 import { initTheme } from "./lib/theme.js";
 import { init, route, setNotFound, navigate } from "./router.js";
 import { mountNavbar } from "./components/navbar.js";
+import { initToasts } from "./components/toast.js";
 import { openPalette, closePalette } from "./components/palette.js";
 import { homeView } from "./views/home.js";
 import { pasteView } from "./views/paste.js";
@@ -11,7 +12,6 @@ import { accountView } from "./views/account.js";
 import { bridgeView } from "./views/bridge.js";
 import { docsView } from "./views/docs.js";
 import { notFoundView } from "./views/notfound.js";
-import { initToasts } from "./ui/toast.js";
 
 initTheme();
 initToasts();
