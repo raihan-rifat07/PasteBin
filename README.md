@@ -417,7 +417,7 @@ Error response:
 Optional API authentication can be enabled through:
 
 ```env
-PASTENEXUS_API_KEY=your-secret-api-key
+PASTEBIN_API_KEY=your-secret-api-key
 ```
 
 Send the API key through:
@@ -463,13 +463,13 @@ npm install -g .
 Configure the server:
 
 ```bash
-pastenexus config set server https://your-domain.com
+pastebin config set server https://your-domain.com
 ```
 
 Run directly:
 
 ```bash
-node cli/pastenexus.js
+node cli/pastebin.js
 ```
 
 ### Commands
@@ -497,49 +497,49 @@ node cli/pastenexus.js
 Create from stdin:
 
 ```bash
-echo "Hello PasteBin" | pastenexus new -t "Hello"
+echo "Hello PasteBin" | pastebin new -t "Hello"
 ```
 
 Create from a file:
 
 ```bash
-pastenexus new ./notes.md --public
+pastebin new ./notes.md --public
 ```
 
 Create an encrypted paste:
 
 ```bash
-pastenexus new --text "Secret message" --encrypt
+pastebin new --text "Secret message" --encrypt
 ```
 
 Create a one-time paste:
 
 ```bash
-pastenexus new --text "Temporary message" --burn
+pastebin new --text "Temporary message" --burn
 ```
 
 Retrieve content:
 
 ```bash
-pastenexus get <id>
+pastebin get <id>
 ```
 
 Edit a paste:
 
 ```bash
-pastenexus edit <id> --file ./updated.txt
+pastebin edit <id> --file ./updated.txt
 ```
 
 View revisions:
 
 ```bash
-pastenexus revisions <id>
+pastebin revisions <id>
 ```
 
 Launch interactive mode:
 
 ```bash
-pastenexus ui
+pastebin ui
 ```
 
 ---
@@ -636,7 +636,7 @@ docker run -d \
   --restart unless-stopped \
   -p 3000:3000 \
   -v pastebin-data:/app/data \
-  -e PASTENEXUS_API_KEY=change-me \
+  -e PASTEBIN_API_KEY=change-me \
   pastebin
 ```
 
@@ -682,7 +682,7 @@ vercel
 |---|---|---|
 | `PORT` | `3000` | HTTP server port |
 | `DATA_DIR` | `./data` | Database directory |
-| `PASTENEXUS_API_KEY` | Empty | Optional API key |
+| `PASTEBIN_API_KEY` | Empty | Optional API key |
 | `PASTEBIN_DEV_KEY` | Empty | External bridge developer key |
 | `MAX_PASTE_BYTES` | `1048576` | Default paste size |
 | `MAX_AUTH_PASTE_BYTES` | `5242880` | Authenticated paste size |
@@ -741,7 +741,7 @@ PasteBin/
 │   ├── vendor/
 │   └── js/
 ├── cli/
-│   └── pastenexus.js
+│   └── pastebin.js
 ├── Dockerfile
 ├── docker-compose.yml
 ├── render.yaml

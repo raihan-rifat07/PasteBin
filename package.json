@@ -1,15 +1,15 @@
 {
-  "name": "pastenexus",
+  "name": "pastebin",
   "version": "2.0.0",
   "description": "Self-hosted pastebin with end-to-end encryption, burn-after-read, revisions, forks, a REST API, a CLI and a pastebin.com bridge",
   "main": "server.js",
   "bin": {
-    "pastenexus": "cli/pastenexus.js"
+    "pastebin": "cli/pastebin.js"
   },
   "scripts": {
     "start": "node server.js",
     "dev": "node --watch server.js",
-    "cli": "node cli/pastenexus.js"
+    "cli": "node cli/pastebin.js"
   },
   "dependencies": {
     "better-sqlite3": "^11.3.0",

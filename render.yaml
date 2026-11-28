@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: pastenexus
+    name: pastebin
     runtime: node
     plan: free
     buildCommand: npm install --omit=dev
@@ -9,7 +9,7 @@ services:
     envVars:
       - key: NODE_VERSION
         value: 22
-      - key: PASTENEXUS_API_KEY
+      - key: PASTEBIN_API_KEY
         sync: false
       - key: PASTEBIN_DEV_KEY
         sync: false
