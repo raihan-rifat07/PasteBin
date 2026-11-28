@@ -1,47 +1,42 @@
-import { toast as gooeyToast, mountToaster } from "gooey-toast";
+// Self-contained toast — no external gooey-toast dependency
 
-let initialized = false;
+let toaster = null;
+
+function getToaster() {
+  if (toaster) return toaster;
+  toaster = document.createElement("div");
+  toaster.className = "gt-toaster";
+  document.body.appendChild(toaster);
+  return toaster;
+}
+
+function showToast(message, kind = "success", duration = 3000) {
+  const t = getToaster();
+  const el = document.createElement("div");
+  el.className = "gt-toast" + (kind === "error" ? " gt-error" : kind === "warning" ? " gt-warning" : kind === "info" ? " gt-info" : "");
+
+  const title = { success: "✓", error: "✕", warning: "⚠", info: "ℹ" }[kind] || "●";
+  el.innerHTML = `<strong>${title}</strong><span>${String(message)}</span>`;
+
+  const bar = document.createElement("div");
+  bar.className = "gt-bar";
+  bar.style.animationDuration = duration + "ms";
+  el.appendChild(bar);
+  t.appendChild(el);
+
+  setTimeout(() => {
+    el.style.opacity = "0";
+    el.style.transform = "translateY(-8px)";
+    el.style.transition = "opacity .2s,transform .2s";
+    setTimeout(() => el.remove(), 220);
+  }, duration);
+}
 
 export function initToasts() {
-  if (initialized) return;
-
-  mountToaster({
-    position: "top-center",
-    options: {
-      duration: 3000,
-      timeoutIndicator: true,
-      fill: "#171717",
-      roundness: 18
-    }
-  });
-
-  initialized = true;
+  // no-op — toaster is lazy-created on first use
 }
 
 export function toast(message, kind = "success") {
-  if (!initialized) initToasts();
-
-  const options = {
-    title: {
-      success: "Success",
-      error: "Error",
-      warning: "Warning",
-      info: "Information"
-    }[kind] || "Notification",
-    description: String(message),
-    duration: kind === "error" ? 4200 : 2800,
-    fill: "#171717",
-    roundness: 18,
-    timeoutIndicator: true
-  };
-
-  if (kind === "error") {
-    gooeyToast.error(options);
-  } else if (kind === "warning") {
-    gooeyToast.warning(options);
-  } else if (kind === "info") {
-    gooeyToast.info(options);
-  } else {
-    gooeyToast.success(options);
-  }
+  const duration = kind === "error" ? 4200 : 2800;
+  showToast(message, kind, duration);
 }
