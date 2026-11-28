@@ -24,7 +24,7 @@ function wrap(fn) {
         const code = e.status === 404 ? "NOT_FOUND" : e.status === 400 ? "BRIDGE_REJECTED" : "BRIDGE_UNAVAILABLE";
         return respondError(res, e.status, code, e.message);
       }
-      console.error("[pastenexus] bridge error:", e);
+      console.error("[pastebin] bridge error:", e);
       return respondError(res, 500, "INTERNAL_ERROR", "Something went wrong.");
     }
   };

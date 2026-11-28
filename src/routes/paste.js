@@ -23,7 +23,7 @@ function mapServiceError(res, e) {
   if (e instanceof svc.ForbiddenError) return respondError(res, 403, "FORBIDDEN", e.message);
   if (e instanceof svc.ConflictError) return respondError(res, 409, "CONFLICT", e.message);
   if (e instanceof svc.UpstreamError) return respondError(res, 502, "UPSTREAM_ERROR", e.message);
-  console.error("[pastenexus] unexpected:", e);
+  console.error("[pastebin] unexpected:", e);
   return respondError(res, 500, "INTERNAL_ERROR", "Something went wrong.");
 }
 

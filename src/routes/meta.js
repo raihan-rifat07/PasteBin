@@ -34,7 +34,7 @@ router.get("/system/health", (req, res) => {
 router.get("/system/status", readLimiter, (req, res) => {
   return respond(res, {
     version: VERSION,
-    create_requires_api_key: !!process.env.PASTENEXUS_API_KEY,
+    create_requires_api_key: !!process.env.PASTEBIN_API_KEY,
     pastebin_bridge: !!process.env.PASTEBIN_DEV_KEY,
     limits: { max_bytes: MAX_CONTENT_BYTES, max_bytes_with_key: MAX_AUTH_BYTES },
     ...getStats(),
