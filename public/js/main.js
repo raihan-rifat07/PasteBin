@@ -1,5 +1,5 @@
 import { h } from "./lib/dom.js";
-import { initTheme } from "./lib/theme.js";
+import { initTheme, currentTheme, onThemeChange } from "./lib/theme.js";
 import { init, route, setNotFound, navigate } from "./router.js";
 import { mountNavbar } from "./components/navbar.js";
 import { initToasts } from "./components/toast.js";
@@ -15,6 +15,22 @@ import { notFoundView } from "./views/notfound.js";
 
 initTheme();
 initToasts();
+
+// Keep sileo toasts on the app's resolved theme (light/dark). 'system'
+// follows the OS; sileo itself only resolves 'system' via matchMedia, so
+// resolve it here the same way theme.js does.
+function resolvedTheme(preference = currentTheme()) {
+  return preference === "system"
+    ? (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
+    : preference;
+}
+
+function applyToastTheme() {
+  if (window.sileo) window.sileo.init({ theme: resolvedTheme() });
+}
+
+applyToastTheme();
+onThemeChange(() => applyToastTheme());
 
 const app = document.getElementById("app");
 const nav = h("nav", { class: "fnav", "aria-label": "Primary" });

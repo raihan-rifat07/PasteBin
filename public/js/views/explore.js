@@ -4,9 +4,16 @@ import { api } from "../lib/api.js";
 import { dropdown } from "../components/dropdown.js";
 import { pasteList } from "../components/pastelist.js";
 import { setActionBar } from "../components/actionbar.js";
+import { currentTheme, onThemeChange } from "../lib/theme.js";
 import { navigate } from "../router.js";
 
 const PAGE = 20;
+
+function resolvedTheme(preference = currentTheme()) {
+  return preference === "system"
+    ? (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
+    : preference;
+}
 
 export async function exploreView(outlet) {
   const page = h("div", { class: "page" });
@@ -15,7 +22,6 @@ export async function exploreView(outlet) {
   const params = new URLSearchParams(location.search);
   const state = { q: params.get("q") || "", language: params.get("language") || "", sort: params.get("sort") || "recent", offset: 0, total: 0, items: [] };
 
-  const search = h("input", { class: "field-input", type: "text", placeholder: "Search titles and public contents…", value: state.q, "aria-label": "Search pastes" });
   const lang = dropdown({
     options: [{ value: "", label: "All languages" }],
     value: state.language,
@@ -26,35 +32,88 @@ export async function exploreView(outlet) {
       reload();
     },
   });
-  const sort = dropdown({
-    options: [{ value: "recent", label: "Most recent" }, { value: "views", label: "Most viewed" }],
-    value: state.sort,
-    iconName: "bars",
-    onChange: (v) => {
-      state.sort = v;
-      reload();
-    },
-  });
+
+  // Gooey search bar + sort tabs (Most recent / Most viewed), wired to the
+  // same state the old search input + sort dropdown used. Falls back to the
+  // plain input + dropdown if the vendored library failed to load.
+  const searchMount = h("div", { class: "explore-search" });
+  let search = null;
+  let timer = null;
+  let alive = true;
 
   const results = h("div", { class: "stack" });
   const count = h("span", { class: "muted small" });
 
   page.append(
     h("h1", null, icon("compass", 22), "Explore"),
-    h("div", { class: "filters" }, h("div", { class: "searchbox" }, icon("search", 15), search), lang.root, sort.root),
+    h("div", { class: "filters" }, searchMount, lang.root),
     count,
     results);
 
   api.languages().then((r) => lang.setOptions([{ value: "", label: "All languages" }, ...r.languages.map((l) => ({ value: l.id, label: l.label }))])).catch(() => {});
 
-  let timer = null;
-  search.addEventListener("input", () => {
-    clearTimeout(timer);
-    timer = setTimeout(() => {
-      state.q = search.value.trim();
-      reload();
-    }, 300);
-  });
+  function applyQuery(value) {
+    state.q = value.trim();
+    reload();
+  }
+
+  if (window.GooeySearchTabs) {
+    search = window.GooeySearchTabs.mount(searchMount, {
+      tabs: [
+        { label: "Most recent", value: "recent" },
+        { label: "Most viewed", value: "views" },
+      ],
+      defaultActiveTab: state.sort,
+      defaultValue: state.q,
+      defaultExpanded: state.q !== "",
+      placeholder: "Search titles and public contents…",
+      preset: "smooth",
+      gooey: true,
+      gooeyIntensity: 0.5,
+      theme: resolvedTheme(),
+      onChange: (value) => {
+        clearTimeout(timer);
+        timer = setTimeout(() => applyQuery(value), 300);
+      },
+      onSearch: (value) => {
+        clearTimeout(timer);
+        applyQuery(value);
+      },
+      onTabChange: (value) => {
+        state.sort = value;
+        reload();
+      },
+      // Collapsing (Escape) clears the input, so drop the query too.
+      onExpandedChange: (open) => {
+        if (!open && state.q) {
+          clearTimeout(timer);
+          state.q = "";
+          reload();
+        }
+      },
+    });
+    onThemeChange(() => {
+      if (alive && search) search.setTheme(resolvedTheme());
+    });
+  } else {
+    // Fallback: the plain search input + sort dropdown this page had before.
+    const input = h("input", { class: "field-input", type: "text", placeholder: "Search titles and public contents…", value: state.q, "aria-label": "Search pastes" });
+    const sort = dropdown({
+      options: [{ value: "recent", label: "Most recent" }, { value: "views", label: "Most viewed" }],
+      value: state.sort,
+      iconName: "bars",
+      onChange: (v) => {
+        state.sort = v;
+        reload();
+      },
+    });
+    searchMount.parentElement.style.gridTemplateColumns = "1fr 200px 170px";
+    searchMount.replaceWith(h("div", { class: "searchbox" }, icon("search", 15), input), sort.root);
+    input.addEventListener("input", () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => applyQuery(input.value), 300);
+    });
+  }
 
   function syncUrl() {
     const next = new URLSearchParams();
@@ -110,5 +169,10 @@ export async function exploreView(outlet) {
   ]);
 
   reload();
-  return () => setActionBar(null);
+  return () => {
+    alive = false;
+    clearTimeout(timer);
+    if (search) search.destroy();
+    setActionBar(null);
+  };
 }

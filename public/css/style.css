@@ -1,4 +1,3 @@
-@import url("https://cdn.jsdelivr.net/npm/gooey-toast@latest/styles.css");
 :root {
   --bg: #ffffff;
   --bg-subtle: #f5f5f5;
@@ -1771,8 +1770,26 @@ body {
 
 .filters {
   display: grid;
-  grid-template-columns: 1fr 200px 170px;
+  grid-template-columns: 1fr 200px;
   gap: 0.6rem;
+}
+
+/* Gooey search + sort tabs (Explore). Text colors follow the app theme;
+   --gst-bg / --gst-bridge-bg stay the library's own so the gooey filter
+   color (derived from the theme, not the CSS var) still matches the bar. */
+.explore-search {
+  min-width: 0;
+}
+
+.explore-search .gooey-search-tabs-wrapper,
+.explore-search .gooey-search-tabs-wrapper[data-theme="dark"] {
+  --gst-text: var(--text);
+  --gst-input-text: var(--text);
+  --gst-placeholder: var(--text-muted);
+  --gst-hover: var(--accent-soft);
+  --gst-focus-ring: var(--border-strong);
+  --gst-tab-indicator-bg: var(--accent-soft);
+  --gst-tab-active-text: var(--text);
 }
 
 .searchbox {
