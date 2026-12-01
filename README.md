@@ -1,372 +1,166 @@
 # PasteBin
 
 <p align="center">
-  <strong>Self-Hosted Paste Platform for Modern Developers</strong>
+  <img src="docs/banner.png" alt="PasteBin — Self-hosted paste platform for developers" width="1200" />
 </p>
 
 <p align="center">
-  Secure. Private. Extensible. Developer-Focused.
+  <img src="public/favicon.svg" alt="PasteBin logo" width="72" />
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Node.js-20%2B-339933?logo=node.js&logoColor=white" />
-  <img src="https://img.shields.io/badge/Express.js-Backend-000000?logo=express&logoColor=white" />
-  <img src="https://img.shields.io/badge/SQLite-Database-003B57?logo=sqlite&logoColor=white" />
-  <img src="https://img.shields.io/badge/API-REST%20v1-blue" />
-  <img src="https://img.shields.io/badge/License-MIT-green.svg" />
-  <img src="https://img.shields.io/badge/Deployment-Docker%20Ready-2496ED?logo=docker&logoColor=white" />
+  <strong>Self-hosted paste platform for modern developers.</strong>
+  <br />
+  Create, manage, secure, discover, and share text-based content — with client-side end-to-end encryption, a REST API, and a CLI.
 </p>
 
----
+<p align="center">
+  <img src="https://img.shields.io/badge/Node.js-20%2B-339933?style=flat-square&logo=node.js&logoColor=white" alt="Node.js 20+" />
+  <img src="https://img.shields.io/badge/Express.js-Backend-000000?style=flat-square&logo=express&logoColor=white" alt="Express.js" />
+  <img src="https://img.shields.io/badge/SQLite-Database-003B57?style=flat-square&logo=sqlite&logoColor=white" alt="SQLite" />
+  <img src="https://img.shields.io/badge/API-REST%20v1-blue?style=flat-square" alt="REST API v1" />
+  <img src="https://img.shields.io/badge/Docker-Ready-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker ready" />
+  <img src="https://img.shields.io/badge/License-MIT-green.svg?style=flat-square" alt="MIT License" />
+</p>
 
-## Overview
+<p align="center">
+  <a href="#api-reference"><strong>API Docs</strong></a> ·
+  <a href="#installation"><strong>Self-host</strong></a> ·
+  <a href="#features"><strong>Features</strong></a> ·
+  <a href="#architecture"><strong>Architecture</strong></a>
+</p>
 
-**PasteBin** is a powerful, self-hosted paste management and code-sharing platform built for developers, engineering teams, and infrastructure enthusiasts.
-
-It provides a unified environment for creating, managing, securing, discovering, and sharing text-based content.
-
-From simple text snippets to encrypted configuration files, PasteBin combines a modern web experience, a developer-friendly REST API, and a standalone command-line interface into one lightweight application.
-
-Unlike hosted paste services, PasteBin gives you control over your application, data, storage, security policies, and deployment infrastructure.
-
-### Platform Highlights
-
-- Advanced paste lifecycle management.
-- Client-side end-to-end encryption.
-- Password-protected and burn-after-read pastes.
-- Custom URLs and configurable expiration.
-- Revision history and version restoration.
-- Paste forking and content discovery.
-- Searchable developer workspace.
-- REST API and CLI integration.
-- External paste service bridge.
-- Automated expiration management.
-- Rate limiting and security hardening.
-- Docker-based self-hosting.
+> **Live demo:** not linked — the Render service at `pastebin.onrender.com` returned 404 on `/` and `/api/v1/system/health` when checked on 2026-12-01. Self-hosting below always works.
 
 ---
 
 ## Table of Contents
 
-1. [Platform Features](#platform-features)
-2. [Paste Management](#paste-management)
-3. [Privacy and Security](#privacy-and-security)
-4. [Web Application](#web-application)
-5. [Developer Experience](#developer-experience)
-6. [Encryption Architecture](#encryption-architecture)
-7. [REST API](#rest-api)
-8. [Command Line Interface](#command-line-interface)
-9. [External Service Bridge](#external-service-bridge)
-10. [Installation](#installation)
-11. [Deployment](#deployment)
-12. [Environment Configuration](#environment-configuration)
-13. [System Architecture](#system-architecture)
-14. [Storage and Data Lifecycle](#storage-and-data-lifecycle)
-15. [Performance and Reliability](#performance-and-reliability)
-16. [Security Best Practices](#security-best-practices)
-17. [Development](#development)
-18. [Roadmap](#roadmap)
-19. [Contributing](#contributing)
-20. [License](#license)
+- [Overview](#overview)
+- [Features](#features)
+- [API Reference](#api-reference)
+- [Command Line Interface](#command-line-interface)
+- [External Service Bridge](#external-service-bridge)
+- [Architecture](#architecture)
+- [Encryption Architecture](#encryption-architecture)
+- [Installation](#installation)
+- [Deployment](#deployment)
+- [Environment Configuration](#environment-configuration)
+- [Project Structure](#project-structure)
+- [Storage and Data Lifecycle](#storage-and-data-lifecycle)
+- [Limitations](#limitations)
+- [Security Best Practices](#security-best-practices)
+- [Roadmap](#roadmap)
+- [Contributing](#contributing)
+- [License](#license)
 
 ---
 
-## Platform Features
+## Overview
 
-### Paste Lifecycle Management
+**PasteBin** (v2.0.0) is a self-hosted paste management and code-sharing platform built for developers, engineering teams, and infrastructure enthusiasts.
 
-| Capability | Description |
+It provides a unified environment for creating, managing, securing, discovering, and sharing text-based content — from simple text snippets to encrypted configuration files. It combines a modern web experience, a developer-friendly REST API, and a standalone command-line interface into one lightweight application.
+
+Unlike hosted paste services, PasteBin gives you control over your application, data, storage, security policies, and deployment infrastructure.
+
+---
+
+## Features
+
+### Paste Management
+
+| Capability | Details |
 |---|---|
-| Create | Create text, code, logs, and configuration pastes |
-| Edit | Update existing pastes |
+| Create | Text, code, logs, and configuration pastes |
+| Edit | Update existing pastes (owner token required) |
 | Delete | Delete owned pastes using secure ownership tokens |
 | Fork | Duplicate an existing paste |
-| Revisions | Preserve up to 50 previous versions |
+| Revisions | Up to 50 previous versions preserved |
 | Restore | Restore an earlier revision |
-| Expiration | Automatically expire old pastes |
-| Custom Slugs | Create custom paste URLs |
+| Expiration | Automatic expiry — presets from `10m` to `1y` or `never` |
+| Custom slugs | Custom paste URLs |
 | Visibility | Public, unlisted, and encrypted |
-| Burn After Read | One-time paste consumption |
-| Password Protection | Add password-based access protection |
-| Raw Content | Retrieve plain-text content |
-| Download | Download paste content |
+| Burn after read | One-time paste consumption |
+| Password protection | Password-based access protection |
+| Raw content | Plain-text retrieval (`/raw/:id`, `/api/v1/paste/:id/raw`) |
+| Download | Download paste content (`/dl/:id`) |
 
 ### Content Intelligence
 
-- Automatic programming-language detection.
-- Support for 96 programming languages.
-- Language-specific syntax highlighting.
-- Markdown rendering with sanitization.
-- Sandboxed HTML preview.
-- Line-numbered code presentation.
-- Live editor language hints.
-- Search by content and title.
-- Language-based filtering.
-- Popularity and recent-activity sorting.
-
-### Developer Platform
-
-- Versioned REST API.
-- Standalone CLI.
-- Interactive terminal menu.
-- JSON response mode.
-- File and stdin support.
-- Remote paste management.
-- External paste importing.
-- Raw and download endpoints.
-- Shell completion support.
-- API-key-based access control.
-
----
-
-## Paste Management
-
-PasteBin provides a complete workflow for managing shared content.
-
-### Visibility Modes
-
-| Mode | Description |
+| Capability | Details |
 |---|---|
-| Public | Discoverable through public listings |
-| Unlisted | Accessible through its unique link |
-| Encrypted | Content encrypted before reaching the server |
+| Language detection | Automatic programming-language detection |
+| Languages | 96 programming languages supported |
+| Highlighting | Language-specific syntax highlighting |
+| Markdown | Rendering with sanitization |
+| HTML preview | Sandboxed iframe preview |
+| Presentation | Line-numbered code, live editor language hints |
+| Search | Search by content and title, language-based filtering |
+| Sorting | Popularity and recent-activity sorting |
 
-### Expiration Presets
-
-```text
-10m
-1h
-1d
-1w
-2w
-1m
-6m
-1y
-never
-```
-
-### Paste Ownership
-
-Each paste receives a unique delete token.
-
-The token provides access to supported owner operations without requiring user accounts.
-
-Owner operations include:
-
-- Editing content.
-- Deleting a paste.
-- Viewing revision history.
-- Reading previous revisions.
-- Managing paste versions.
-
----
-
-## Privacy and Security
-
-Security is a core part of PasteBin's design.
-
-### Security Layers
+### Privacy and Security
 
 | Layer | Implementation |
 |---|---|
 | Transport | HTTPS recommended |
 | Encryption | Client-side AES-256-GCM |
-| Key Derivation | PBKDF2-SHA256 |
-| Password Storage | Salted scrypt hashes |
-| Ownership | Random delete tokens |
-| Secret Comparison | Constant-time comparison |
-| API Protection | Optional API key |
-| Rate Limiting | Read, write, and bridge limits |
-| Browser Security | Strict CSP |
-| HTML Rendering | Sandboxed iframe |
-| Markdown | Sanitized output |
+| Key derivation | PBKDF2-SHA256, 210,000 iterations |
+| Password storage | Salted scrypt hashes |
+| Ownership | Random delete tokens (hashes never exposed via API) |
+| Secret comparison | Constant-time comparison |
+| API protection | Optional API key (`X-API-Key`) |
+| Rate limiting | Separate read / write / bridge limits |
+| Browser security | Strict CSP, sandboxed HTML, sanitized Markdown |
 | Expiration | Automatic expiry sweeper |
 
-### Privacy Principles
+### Web Application
 
-- Encryption keys remain outside the server request when shared through URL fragments.
-- Password hashes are not returned by API responses.
-- Delete-token hashes are not exposed through API responses.
-- Unlisted pastes are not included in public enumeration.
-- Encrypted content is stored as an encrypted envelope.
-- HTML previews execute inside a restricted sandbox.
-
----
-
-## Web Application
-
-PasteBin includes a dependency-free frontend built using native JavaScript ES modules.
-
-No frontend compilation or bundling step is required.
-
-### Interface Architecture
-
-**Floating Navigation**
-
-- New paste.
-- Explore.
-- My pastes.
-- External bridge.
-- Documentation.
-- Command palette.
-- Theme controls.
-
-**Context-Aware Action Bar**
-
-Actions change according to the active page.
-
-Editor actions:
-
-- Create paste.
-- Upload content.
-- Clear editor.
-
-Paste viewer actions:
-
-- Copy content.
-- Copy share link.
-- Open raw content.
-- Download.
-- Fork.
-- Edit.
-- View history.
-- Delete.
-
-### Editor Experience
-
-- Drag-and-drop file support.
-- Live byte counter.
-- Automatic language detection hints.
-- Tab-to-indent support.
-- Keyboard shortcuts.
-- Configurable visibility.
-- Expiration controls.
-- Searchable language selector.
-
-### User Workspace
-
-- Browser-local paste history.
-- Delete-token management.
-- Export and import history.
-- Searchable paste discovery.
-- Light and dark themes.
-- Responsive mobile interface.
-
-### Command Palette
-
-Open the command palette using:
-
-```text
-Ctrl + K
-```
-
-On macOS:
-
-```text
-Cmd + K
-```
-
-The command palette provides quick access to supported application actions.
-
----
-
-## Developer Experience
-
-PasteBin is designed to integrate into developer workflows.
-
-### Supported Workflows
-
-- Create pastes from source files.
-- Share terminal output.
-- Store temporary logs.
-- Share code snippets.
-- Import existing public pastes.
-- Access content through raw endpoints.
-- Automate paste creation using HTTP requests.
-- Manage pastes using the CLI.
-- Integrate external applications through the REST API.
-
-### Frontend Technology
-
-The web interface uses:
-
-- Native ES modules.
-- Browser Fetch API.
-- Web Crypto API.
-- CSS-based responsive layouts.
-- Browser local storage.
-
-### CLI Technology
-
-The CLI is implemented as a standalone Node.js script without external runtime dependencies.
-
----
-
-## Encryption Architecture
-
-PasteBin supports client-side encryption using AES-256-GCM.
-
-### Encryption Workflow
-
-```text
-User Content
-     |
-     v
-Generate Encryption Key
-     |
-     v
-Derive Key with PBKDF2
-     |
-     v
-Encrypt using AES-256-GCM
-     |
-     v
-Create Encrypted Envelope
-     |
-     v
-Send Envelope to Server
-     |
-     v
-Store Encrypted Content
-     |
-     v
-Share URL with Key Fragment
-     |
-     v
-Recipient Decrypts Locally
-```
-
-### Cryptographic Parameters
-
-| Parameter | Value |
+| Feature | Details |
 |---|---|
-| Cipher | AES-256-GCM |
-| Key Derivation | PBKDF2-SHA256 |
-| Iterations | 210,000 |
-| Salt | Random |
-| IV | Random |
-| Authentication | GCM authentication tag |
-| Key Sharing | URL fragment |
+| Frontend | Dependency-free, native JavaScript ES modules — no build step |
+| Navigation | Floating nav — New paste, Explore, My pastes, Bridge, Docs, Command palette, Themes |
+| Action bar | Context-aware — editor actions vs. viewer actions (copy, raw, download, fork, edit, history, delete) |
+| Editor | Drag-and-drop files, live byte counter, tab-to-indent, keyboard shortcuts, searchable language selector |
+| Workspace | Browser-local paste history, delete-token management, export/import history |
+| Themes | Light and dark, responsive mobile interface |
+| Command palette | `Ctrl + K` / `Cmd + K` |
+| Feedback | Sileo toasts, gooey search tabs (vendored) |
 
-### Envelope Format
+### Developer Platform
 
-```text
-paste-encrypted:v1:<iterations>:<salt>:<iv>:<ciphertext>
-```
+| Feature | Details |
+|---|---|
+| REST API | Versioned (`/api/v1`), consistent response envelopes |
+| CLI | Standalone Node.js script, zero runtime dependencies |
+| CLI modes | Direct commands, JSON output, interactive menu (`pastebin ui`) |
+| Shell completion | `pastebin completion` |
+| Bridge | pastebin.com import / export via the bridge API |
+| Raw endpoints | Raw and download endpoints for automation |
 
-The URL fragment is not included in ordinary HTTP requests, allowing the application to keep the decryption key out of the server request.
+### Deployment
 
-**Security note:** Anyone with the complete encrypted share link may be able to decrypt the paste. Treat the full link as a secret.
+| Feature | Details |
+|---|---|
+| Docker | `Dockerfile` + `docker-compose.yml`, health-check support |
+| Render | `render.yaml` Blueprint, health check at `/api/v1/system/health` |
+| Railway | Persistent volume mounted at `/app/data` |
+| Vercel | `vercel.json` + `api/index.js` — see the storage note under [Deployment](#deployment) |
+| Storage | SQLite via `better-sqlite3`, persistent-volume ready |
 
 ---
 
-## REST API
+## API Reference
 
-PasteBin exposes a versioned REST API for application integrations and automation.
+Base URL (local):
 
-### API Response Contract
+```text
+http://localhost:3000
+```
 
-Successful response:
+### Response contract
+
+Success:
 
 ```json
 {
@@ -380,7 +174,7 @@ Successful response:
 }
 ```
 
-Error response:
+Error:
 
 ```json
 {
@@ -392,35 +186,134 @@ Error response:
 }
 ```
 
-### Core API Endpoints
+### Endpoint overview
 
 | Method | Endpoint | Description |
 |---|---|---|
 | POST | `/api/v1/paste` | Create paste |
 | POST | `/api/v1/paste/import` | Import paste |
-| GET | `/api/v1/paste` | List and search pastes |
+| GET | `/api/v1/paste` | List and search pastes (`?q=&language=&sort=&limit=&offset=`) |
 | GET | `/api/v1/paste/:id/meta` | Retrieve metadata |
-| POST | `/api/v1/paste/:id/view` | Read content |
-| PUT | `/api/v1/paste/:id` | Update paste |
-| DELETE | `/api/v1/paste/:id` | Delete paste |
+| POST | `/api/v1/paste/:id/view` | Read content (`{ password? }`) |
+| GET | `/api/v1/paste/:id/raw` | Raw content |
+| PUT | `/api/v1/paste/:id` | Update paste (`{ delete_token, ... }`) |
+| DELETE | `/api/v1/paste/:id` | Delete paste (`{ delete_token }`) |
 | POST | `/api/v1/paste/:id/fork` | Fork paste |
-| GET | `/api/v1/paste/:id/revisions` | List revisions |
-| GET | `/api/v1/paste/:id/revisions/:rev` | Retrieve revision |
-| POST | `/api/v1/detect` | Detect language |
+| GET | `/api/v1/paste/:id/revisions` | List revisions (`X-Delete-Token`) |
+| GET | `/api/v1/paste/:id/revisions/:rev` | Retrieve revision (`X-Delete-Token`) |
+| POST | `/api/v1/detect` | Detect language (`{ content }`) |
 | GET | `/api/v1/languages` | Supported languages |
 | GET | `/api/v1/expiry` | Expiration presets |
 | GET | `/api/v1/system/health` | Health check |
 | GET | `/api/v1/system/status` | System status |
+| GET | `/raw/:id` | Raw content (short route) |
+| GET | `/dl/:id` | Download (short route) |
+| GET | `/p/:id/raw` | Raw content (short route) |
+| GET | `/p/:id/download` | Download (short route) |
+
+### 1. Create a paste
+
+```http
+POST /api/v1/paste
+```
+
+```bash
+curl -X POST "http://localhost:3000/api/v1/paste" \
+  -H "Content-Type: application/json" \
+  -d '{"content": "Hello PasteBin", "title": "Hello", "visibility": "public", "expire": "1d"}'
+```
+
+Request fields: `content` (required), `title?`, `language?`, `visibility?` (`public` / `unlisted` / `encrypted`), `password?`, `burn_after_read?`, `expire?`, `slug?`.
+
+Example response:
+
+```json
+{
+  "success": true,
+  "data": {
+    "id": "abc123",
+    "url": "http://localhost:3000/p/abc123",
+    "delete_token": "…"
+  },
+  "meta": { "request_id": "…", "timestamp": "…", "version": "2.0.0" }
+}
+```
+
+Keep the `delete_token` — it is the only way to edit, delete, or read revisions. It is never returned again.
+
+### 2. Read a paste
+
+```http
+POST /api/v1/paste/:id/view
+```
+
+```bash
+curl -X POST "http://localhost:3000/api/v1/paste/abc123/view" \
+  -H "Content-Type: application/json" \
+  -d '{"password": "secret-if-set"}'
+```
+
+Raw, no JSON wrapper:
+
+```bash
+curl "http://localhost:3000/raw/abc123"
+curl "http://localhost:3000/dl/abc123" -o paste.txt
+```
+
+### 3. List and search
+
+```http
+GET /api/v1/paste?q=&language=&sort=&limit=&offset=
+```
+
+```bash
+curl "http://localhost:3000/api/v1/paste?q=hello&sort=recent&limit=20"
+```
+
+### 4. Update / delete / fork
+
+```bash
+# Update (owner only)
+curl -X PUT "http://localhost:3000/api/v1/paste/abc123" \
+  -H "Content-Type: application/json" \
+  -d '{"delete_token": "…", "content": "Updated content"}'
+
+# Delete (owner only)
+curl -X DELETE "http://localhost:3000/api/v1/paste/abc123" \
+  -H "Content-Type: application/json" \
+  -d '{"delete_token": "…"}'
+
+# Fork
+curl -X POST "http://localhost:3000/api/v1/paste/abc123/fork" \
+  -H "Content-Type: application/json" \
+  -d '{"title": "My copy"}'
+```
+
+### 5. Revisions
+
+```bash
+curl "http://localhost:3000/api/v1/paste/abc123/revisions" \
+  -H "X-Delete-Token: …"
+
+curl "http://localhost:3000/api/v1/paste/abc123/revisions/2" \
+  -H "X-Delete-Token: …"
+```
+
+### 6. Meta endpoints
+
+```bash
+curl "http://localhost:3000/api/v1/languages"
+curl "http://localhost:3000/api/v1/expiry"
+curl -X POST "http://localhost:3000/api/v1/detect" \
+  -H "Content-Type: application/json" \
+  -d '{"content": "def hello(): pass"}'
+curl "http://localhost:3000/api/v1/system/health"
+curl "http://localhost:3000/api/v1/system/status"
+```
 
 ### Authentication
 
-Optional API authentication can be enabled through:
-
-```env
-PASTEBIN_API_KEY=your-secret-api-key
-```
-
-Send the API key through:
+Optional API key (when `PASTEBIN_API_KEY` is set):
 
 ```http
 X-API-Key: YOUR_API_KEY
@@ -432,29 +325,24 @@ Paste ownership operations use:
 X-Delete-Token: YOUR_DELETE_TOKEN
 ```
 
-### API Features
+### HTTP status codes
 
-- JSON request and response handling.
-- Consistent response envelopes.
-- Versioned endpoint namespace.
-- Request metadata.
-- Structured error responses.
-- Optional API key enforcement.
-- Configurable payload limits.
-- Rate-limited operations.
+| Code | Meaning |
+|---|---|
+| `200` | Success |
+| `400` | Bad JSON / invalid request (`BAD_JSON`) |
+| `401` / `403` | Missing or wrong API key / delete token |
+| `404` | Paste or endpoint not found (`NOT_FOUND`) |
+| `413` | Payload too large (`PAYLOAD_TOO_LARGE`) |
+| `429` | Rate limit exceeded (read 240/min, write 30/min, bridge 20/min by default) |
 
 ---
 
 ## Command Line Interface
 
-PasteBin includes a lightweight CLI for terminal-based workflows.
+Standalone Node.js script, no external runtime dependencies. Requires Node.js 20+.
 
-### Requirements
-
-- Node.js 20+
-- No external runtime dependencies.
-
-### Installation
+### Install
 
 ```bash
 npm install -g .
@@ -492,53 +380,16 @@ node cli/pastebin.js
 | `ui` | Launch interactive menu |
 | `completion` | Generate shell completion |
 
-### CLI Examples
-
-Create from stdin:
+### Examples
 
 ```bash
 echo "Hello PasteBin" | pastebin new -t "Hello"
-```
-
-Create from a file:
-
-```bash
 pastebin new ./notes.md --public
-```
-
-Create an encrypted paste:
-
-```bash
 pastebin new --text "Secret message" --encrypt
-```
-
-Create a one-time paste:
-
-```bash
 pastebin new --text "Temporary message" --burn
-```
-
-Retrieve content:
-
-```bash
 pastebin get <id>
-```
-
-Edit a paste:
-
-```bash
 pastebin edit <id> --file ./updated.txt
-```
-
-View revisions:
-
-```bash
 pastebin revisions <id>
-```
-
-Launch interactive mode:
-
-```bash
 pastebin ui
 ```
 
@@ -546,9 +397,7 @@ pastebin ui
 
 ## External Service Bridge
 
-PasteBin provides an integration layer for supported pastebin.com API operations.
-
-### Supported Operations
+PasteBin provides an integration layer for supported pastebin.com API operations. Configure with `PASTEBIN_DEV_KEY`. Accessible through the web interface, REST API, or CLI.
 
 | Method | Endpoint | Purpose |
 |---|---|---|
@@ -561,17 +410,107 @@ PasteBin provides an integration layer for supported pastebin.com API operations
 | POST | `/api/v1/bridge/pastebin/delete` | Delete remote paste |
 | GET | `/api/v1/bridge/pastebin/formats` | Retrieve supported formats |
 
-### Configuration
+---
 
-```env
-PASTEBIN_DEV_KEY=your-developer-key
+## Architecture
+
+```mermaid
+flowchart TD
+    A[Web Client] --> B[Express Server]
+    C[CLI Client] --> B
+    B --> D[REST API - /api/v1]
+    D --> E[Paste Service]
+    D --> F[Bridge Service]
+    D --> G[Meta Service]
+    E --> H[SQLite - better-sqlite3]
+    H --> I[Revision Store]
+    H --> J[Expiration Sweeper]
+    F --> K[pastebin.com API]
+    B --> L[Static Frontend - ES modules]
 ```
 
-The bridge can be accessed through the web interface, REST API, or CLI.
+### Request lifecycle
+
+1. The web client or CLI sends a request to the Express server.
+2. Security headers, CORS, compression, and JSON parsing middleware run.
+3. Read / write / bridge rate limiters apply per route group.
+4. The paste service validates input, checks ownership (delete token) or API key, and talks to SQLite.
+5. Responses use the consistent `{success, data, meta}` envelope.
+6. An expiry sweeper removes expired pastes automatically.
+
+---
+
+## Encryption Architecture
+
+PasteBin supports client-side encryption using AES-256-GCM. The server never sees the key.
+
+### Encryption workflow
+
+```text
+User Content
+     |
+     v
+Generate Encryption Key
+     |
+     v
+Derive Key with PBKDF2
+     |
+     v
+Encrypt using AES-256-GCM
+     |
+     v
+Create Encrypted Envelope
+     |
+     v
+Send Envelope to Server
+     |
+     v
+Store Encrypted Content
+     |
+     v
+Share URL with Key Fragment
+     |
+     v
+Recipient Decrypts Locally
+```
+
+### Cryptographic parameters
+
+| Parameter | Value |
+|---|---|
+| Cipher | AES-256-GCM |
+| Key Derivation | PBKDF2-SHA256 |
+| Iterations | 210,000 |
+| Salt | Random |
+| IV | Random |
+| Authentication | GCM authentication tag |
+| Key Sharing | URL fragment |
+
+### Envelope format
+
+```text
+paste-encrypted:v1:<iterations>:<salt>:<iv>:<ciphertext>
+```
+
+The URL fragment is not included in ordinary HTTP requests, so the decryption key stays out of the server request.
+
+**Security note:** anyone with the complete encrypted share link may be able to decrypt the paste. Treat the full link as a secret.
+
+### Privacy principles
+
+- Encryption keys remain outside the server request when shared through URL fragments.
+- Password hashes are not returned by API responses.
+- Delete-token hashes are not exposed through API responses.
+- Unlisted pastes are not included in public enumeration.
+- Encrypted content is stored as an encrypted envelope.
+- HTML previews execute inside a restricted sandbox.
 
 ---
 
 ## Installation
+
+<details>
+<summary><strong>Local setup (click to expand)</strong></summary>
 
 ### Requirements
 
@@ -579,26 +518,26 @@ The bridge can be accessed through the web interface, REST API, or CLI.
 - npm.
 - SQLite-compatible environment.
 
-### Clone Repository
+### Clone the repository
 
 ```bash
 git clone https://github.com/raihan-rifat07/PasteBin.git
 cd PasteBin
 ```
 
-### Install Dependencies
+### Install dependencies
 
 ```bash
 npm install
 ```
 
-### Configure Environment
+### Configure environment
 
 ```bash
 cp .env.example .env
 ```
 
-### Start Application
+### Start the application
 
 ```bash
 npm start
@@ -610,17 +549,19 @@ Open:
 http://localhost:3000
 ```
 
-### Docker Quick Start
+### Docker quick start
 
 ```bash
 docker compose up -d --build
 ```
 
+</details>
+
 ---
 
 ## Deployment
 
-### Docker Deployment
+### Docker
 
 Build the image:
 
@@ -660,15 +601,8 @@ docker run -d \
 
 ### Vercel
 
-Install the CLI:
-
 ```bash
 npm install -g vercel
-```
-
-Deploy:
-
-```bash
 vercel
 ```
 
@@ -684,70 +618,55 @@ vercel
 | `DATA_DIR` | `./data` | Database directory |
 | `PASTEBIN_API_KEY` | Empty | Optional API key |
 | `PASTEBIN_DEV_KEY` | Empty | External bridge developer key |
-| `MAX_PASTE_BYTES` | `1048576` | Default paste size |
-| `MAX_AUTH_PASTE_BYTES` | `5242880` | Authenticated paste size |
+| `MAX_PASTE_BYTES` | `1048576` | Default paste size (1 MB) |
+| `MAX_AUTH_PASTE_BYTES` | `5242880` | Authenticated paste size (5 MB) |
 | `RATE_READ_PER_MIN` | `240` | Read request limit |
 | `RATE_WRITE_PER_MIN` | `30` | Write request limit |
 | `RATE_BRIDGE_PER_MIN` | `20` | Bridge request limit |
 
 ---
 
-## System Architecture
-
-```text
-                    PasteBin Platform
-                           |
-             +-------------+-------------+
-             |                           |
-         Web Client                  CLI Client
-             |                           |
-             +-------------+-------------+
-                           |
-                       REST API
-                           |
-                    Express Server
-                           |
-           +---------------+---------------+
-           |               |               |
-       Middleware      Paste Service   Bridge Service
-           |               |               |
-     Authentication    SQLite DB       External API
-     Rate Limiting         |
-     Security Headers  Revision Store
-                           |
-                    Expiration Sweeper
-```
-
-### Project Structure
+## Project Structure
 
 ```text
 PasteBin/
 ├── api/
-│   └── index.js
+│   └── index.js            # Vercel serverless entry
+├── server.js               # Entry point (node server.js)
 ├── src/
-│   ├── app.js
-│   ├── db.js
-│   ├── paste-service.js
-│   ├── import.js
-│   ├── languages.js
+│   ├── app.js              # Express app, middleware, mounts
+│   ├── db.js               # SQLite (better-sqlite3)
+│   ├── paste-service.js    # Paste CRUD, revisions, expiry
+│   ├── import.js           # Paste import
+│   ├── languages.js        # 96-language catalog + detection
 │   ├── helpers.js
 │   ├── bridge/
-│   │   └── pastebin-com.js
+│   │   └── pastebin-com.js # pastebin.com bridge client
 │   ├── middleware/
+│   │   ├── auth.js
+│   │   └── rateLimiter.js
 │   └── routes/
+│       ├── paste.js        # /api/v1/paste/*
+│       ├── files.js        # /raw, /dl, /p/:id/*
+│       ├── meta.js         # languages, expiry, detect, system
+│       └── bridge.js       # /api/v1/bridge/pastebin/*
 ├── public/
 │   ├── index.html
 │   ├── css/
-│   ├── vendor/
-│   └── js/
+│   ├── js/                 # views, components, lib (ES modules)
+│   ├── vendor/             # sileo-toast, gooey-search-tabs
+│   └── favicon.svg
 ├── cli/
-│   └── pastebin.js
+│   └── pastebin.js         # Standalone CLI (bin: pastebin)
+├── data/                   # SQLite data dir (gitignored, .gitkeep)
+├── docs/
+│   └── banner.png
 ├── Dockerfile
 ├── docker-compose.yml
 ├── render.yaml
 ├── vercel.json
 ├── .env.example
-├── package.json
+├── package.json            # version 2.0.0
 └── README.md
 ```
 
@@ -757,40 +676,24 @@ PasteBin/
 
 PasteBin uses SQLite through `better-sqlite3`.
 
-### Storage Responsibilities
+### Storage responsibilities
 
-- Paste metadata.
-- Paste content.
+- Paste metadata and content.
 - Ownership-token hashes.
 - Password hashes.
-- Revision history.
+- Revision history (up to 50 versions).
 - View statistics.
 - Expiration metadata.
 
 ### Lifecycle
 
 ```text
-Create
-  |
-  v
-Validate
-  |
-  v
-Store
-  |
-  v
-Publish
-  |
-  v
-View / Edit / Fork
-  |
-  v
-Expire or Delete
+Create → Validate → Store → Publish → View / Edit / Fork → Expire or Delete
 ```
 
 ### Persistence
 
-For production, configure a persistent storage directory.
+For production, configure a persistent storage directory:
 
 ```env
 DATA_DIR=/app/data
@@ -800,36 +703,14 @@ Back up the database regularly and test recovery procedures.
 
 ---
 
-## Performance and Reliability
+## Limitations
 
-The application includes several features designed to support reliable operation.
-
-- Lightweight Node.js backend.
-- SQLite database.
-- Native ES-module frontend.
-- No frontend build step.
-- Configurable payload limits.
-- Separate read and write rate limits.
-- Automatic expiration sweeper.
-- Health-check endpoint.
-- Docker health-check support.
-- Persistent-volume deployment support.
-
-### Operational Endpoints
-
-Health:
-
-```text
-GET /api/v1/system/health
-```
-
-Status:
-
-```text
-GET /api/v1/system/status
-```
-
-These endpoints can be used by supported hosting platforms and monitoring systems.
+- No user accounts — ownership is by delete token only. Lose the token, lose owner access.
+- No admin dashboard or role-based access control (see [Roadmap](#roadmap)).
+- Encrypted pastes are only as safe as the share link — anyone with the full link can decrypt.
+- Vercel deployments lose SQLite data on instance recycle (use a persistent-volume host for production).
+- Paste size caps: 1 MB default, 5 MB authenticated (`MAX_PASTE_BYTES` / `MAX_AUTH_PASTE_BYTES`).
+- No automated tests or CI yet (see [Roadmap](#roadmap)).
 
 ---
 
@@ -849,28 +730,6 @@ For production deployments:
 10. Restrict access to private infrastructure.
 11. Monitor rate limits and server errors.
 12. Avoid publishing secrets in public pastes.
-
----
-
-## Development
-
-### Local Development
-
-```bash
-npm install
-npm start
-```
-
-### Recommended Development Workflow
-
-1. Create a feature branch.
-2. Implement changes within the existing architecture.
-3. Verify API compatibility.
-4. Test paste creation and retrieval.
-5. Test authentication and ownership operations.
-6. Check responsive web layouts.
-7. Validate deployment configuration.
-8. Submit a pull request.
 
 ---
 
@@ -947,31 +806,20 @@ The following items represent potential future development. They are not claims 
 
 ## Contributing
 
-Contributions are welcome.
-
-You can contribute by:
-
-- Reporting bugs.
-- Suggesting new features.
-- Improving documentation.
-- Submitting code changes.
-- Reviewing pull requests.
-- Improving security and performance.
-
-### Contribution Workflow
+Contributions are welcome — bug reports, feature suggestions, documentation improvements, code changes, reviews, and security/performance work.
 
 1. Fork the repository.
 2. Create a feature branch.
-3. Implement your changes.
-4. Test your implementation.
-5. Commit your changes.
+3. Implement your changes within the existing architecture.
+4. Verify API compatibility; test paste creation, retrieval, and ownership operations.
+5. Check responsive web layouts and deployment configuration.
 6. Open a pull request.
 
 ---
 
 ## License
 
-PasteBin is distributed under the MIT License.
+PasteBin is distributed under the MIT License (`license: MIT` in `package.json`).
 
 You are free to use, modify, distribute, and self-host the project in accordance with the license.
 
@@ -980,7 +828,5 @@ You are free to use, modify, distribute, and self-host the project in accordance
 <p align="center">
   <strong>PasteBin</strong>
   <br />
-  Your Content. Your Security. Your Infrastructure.
-  <br /><br />
-  Built for developers who value control and simplicity.
+  <sub>Your content. Your security. Your infrastructure.</sub>
 </p>
