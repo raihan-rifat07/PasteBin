@@ -1,6 +1,6 @@
 {
   "name": "pastebin",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Self-hosted pastebin with end-to-end encryption, burn-after-read, revisions, forks, a REST API, a CLI and a pastebin.com bridge",
   "main": "server.js",
   "bin": {
