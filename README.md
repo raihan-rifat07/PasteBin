@@ -1,42 +1,66 @@
-# PasteBin
+<!-- ==================== HEADER ==================== -->
 
 <p align="center">
-  <img src="docs/banner.png" alt="PasteBin — Self-hosted paste platform for developers" width="1200" />
+  <img src="public/favicon.svg" alt="PasteBin logo" width="110">
 </p>
 
-<p align="center">
-  <img src="public/favicon.svg" alt="PasteBin logo" width="72" />
-</p>
+<h1 align="center">PasteBin</h1>
 
 <p align="center">
   <strong>Self-hosted paste platform for modern developers.</strong>
-  <br />
+</p>
+
+<p align="center">
   Create, manage, secure, discover, and share text-based content — with client-side end-to-end encryption, a REST API, and a CLI.
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Node.js-20%2B-339933?style=flat-square&logo=node.js&logoColor=white" alt="Node.js 20+" />
-  <img src="https://img.shields.io/badge/Express.js-Backend-000000?style=flat-square&logo=express&logoColor=white" alt="Express.js" />
-  <img src="https://img.shields.io/badge/SQLite-Database-003B57?style=flat-square&logo=sqlite&logoColor=white" alt="SQLite" />
-  <img src="https://img.shields.io/badge/API-REST%20v1-blue?style=flat-square" alt="REST API v1" />
-  <img src="https://img.shields.io/badge/Docker-Ready-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker ready" />
-  <img src="https://img.shields.io/badge/License-MIT-green.svg?style=flat-square" alt="MIT License" />
+  <a href="https://github.com/raihan-rifat07/PasteBin">
+    <img src="https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github" alt="GitHub">
+  </a>
 </p>
 
 <p align="center">
-  <a href="#api-reference"><strong>API Docs</strong></a> ·
-  <a href="#installation"><strong>Self-host</strong></a> ·
-  <a href="#features"><strong>Features</strong></a> ·
-  <a href="#architecture"><strong>Architecture</strong></a>
+  <img src="https://img.shields.io/github/stars/raihan-rifat07/PasteBin?style=for-the-badge&logo=github&label=Stars" alt="Stars">
+  <img src="https://img.shields.io/github/forks/raihan-rifat07/PasteBin?style=for-the-badge&logo=github&label=Forks" alt="Forks">
+  <img src="https://img.shields.io/github/issues/raihan-rifat07/PasteBin?style=for-the-badge&label=Issues" alt="Issues">
+  <img src="https://img.shields.io/github/last-commit/raihan-rifat07/PasteBin?style=for-the-badge&label=Last Commit" alt="Last Commit">
 </p>
 
-> **Live demo:** not linked — the Render service at `pastebin.onrender.com` returned 404 on `/` and `/api/v1/system/health` when checked on 2026-12-01. Self-hosting below always works.
+<p align="center">
+  <img src="https://img.shields.io/badge/Node.js-20%2B-339933?style=flat-square&logo=node.js&logoColor=white" alt="Node.js 20+">
+  <img src="https://img.shields.io/badge/Express.js-Backend-000000?style=flat-square&logo=express&logoColor=white" alt="Express.js">
+  <img src="https://img.shields.io/badge/SQLite-Database-003B57?style=flat-square&logo=sqlite&logoColor=white" alt="SQLite">
+  <img src="https://img.shields.io/badge/API-REST%20v1-blue?style=flat-square" alt="REST API v1">
+  <img src="https://img.shields.io/badge/Docker-Ready-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker ready">
+  <img src="https://img.shields.io/badge/License-MIT-green.svg?style=flat-square" alt="MIT License">
+</p>
+
+<p align="center">
+  <a href="#overview">Overview</a> ·
+  <a href="#screenshots">Screenshots</a> ·
+  <a href="#features">Features</a> ·
+  <a href="#api-reference">API Reference</a> ·
+  <a href="#installation">Installation</a> ·
+  <a href="#deployment">Deployment</a>
+</p>
+
+> **Live demo:** not linked — the Render service at `pastebin.onrender.com` returned 404 on `/` and `/api/v1/system/health` when checked on 2026-12-05. Self-hosting below always works.
+
+---
+
+## Screenshots
+
+![PasteBin banner](https://raw.githubusercontent.com/raihan-rifat07/PasteBin/main/docs/banner.png)
+
+The banner above (`docs/banner.png`) is the project's hero art. There is no live screenshot endpoint, and the Render demo is currently down (see the note above), so no live site render is embedded here.
 
 ---
 
 ## Table of Contents
 
 - [Overview](#overview)
+- [Screenshots](#screenshots)
 - [Features](#features)
 - [API Reference](#api-reference)
 - [Command Line Interface](#command-line-interface)
@@ -45,6 +69,7 @@
 - [Encryption Architecture](#encryption-architecture)
 - [Installation](#installation)
 - [Deployment](#deployment)
+- [Testing](#testing)
 - [Environment Configuration](#environment-configuration)
 - [Project Structure](#project-structure)
 - [Storage and Data Lifecycle](#storage-and-data-lifecycle)
@@ -58,11 +83,22 @@
 
 ## Overview
 
-**PasteBin** (v2.0.0) is a self-hosted paste management and code-sharing platform built for developers, engineering teams, and infrastructure enthusiasts.
+**PasteBin** (v2.0.1) is a self-hosted paste management and code-sharing platform built for developers, engineering teams, and infrastructure enthusiasts.
 
 It provides a unified environment for creating, managing, securing, discovering, and sharing text-based content — from simple text snippets to encrypted configuration files. It combines a modern web experience, a developer-friendly REST API, and a standalone command-line interface into one lightweight application.
 
 Unlike hosted paste services, PasteBin gives you control over your application, data, storage, security policies, and deployment infrastructure.
+
+### Project Highlights
+
+| Component | Technology |
+|---|---|
+| Backend | Node.js 20+ + Express |
+| Frontend | HTML, CSS, Vanilla JavaScript (ES modules, no build step) |
+| Database | SQLite via `better-sqlite3` |
+| Encryption | Client-side AES-256-GCM |
+| API | Versioned REST API (`/api/v1`) + standalone CLI |
+| Deployment | Docker, Render, Railway, Vercel |
 
 ---
 
@@ -169,7 +205,7 @@ Success:
   "meta": {
     "request_id": "",
     "timestamp": "",
-    "version": "2.0.0"
+    "version": "2.0.1"
   }
 }
 ```
@@ -235,7 +271,7 @@ Example response:
     "url": "http://localhost:3000/p/abc123",
     "delete_token": "…"
   },
-  "meta": { "request_id": "…", "timestamp": "…", "version": "2.0.0" }
+  "meta": { "request_id": "…", "timestamp": "…", "version": "2.0.1" }
 }
 ```
 
@@ -610,6 +646,21 @@ vercel
 
 ---
 
+## Testing
+
+There is no automated test suite or CI yet — `package.json` has no test script (see [Roadmap](#roadmap)).
+
+Smoke-test a local run manually:
+
+```bash
+npm start
+curl "http://localhost:3000/api/v1/system/health"
+```
+
+Then verify paste creation, retrieval, and ownership operations through the API or web UI.
+
+---
+
 ## Environment Configuration
 
 | Variable | Default | Description |
@@ -660,13 +711,14 @@ PasteBin/
 │   └── pastebin.js         # Standalone CLI (bin: pastebin)
 ├── data/                   # SQLite data dir (gitignored, .gitkeep)
 ├── docs/
-│   └── banner.png
+│   ├── banner.png          # Hero banner (used in Screenshots)
+│   └── favicon-512.png     # App icon
 ├── Dockerfile
 ├── docker-compose.yml
 ├── render.yaml
 ├── vercel.json
 ├── .env.example
-├── package.json            # version 2.0.0
+├── package.json            # version 2.0.1
 └── README.md
 ```
 
@@ -827,6 +879,10 @@ You are free to use, modify, distribute, and self-host the project in accordance
 
 <p align="center">
   <strong>PasteBin</strong>
-  <br />
+  <br>
   <sub>Your content. Your security. Your infrastructure.</sub>
+  <br><br>
+  <a href="https://github.com/raihan-rifat07/PasteBin">GitHub Repository</a>
+  <br>
+  <sub>Built with Node.js · Express · SQLite · Vanilla JavaScript</sub>
 </p>
