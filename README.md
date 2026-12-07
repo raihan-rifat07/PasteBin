@@ -33,7 +33,7 @@
   <img src="https://img.shields.io/badge/SQLite-Database-003B57?style=flat-square&logo=sqlite&logoColor=white" alt="SQLite">
   <img src="https://img.shields.io/badge/API-REST%20v1-blue?style=flat-square" alt="REST API v1">
   <img src="https://img.shields.io/badge/Docker-Ready-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker ready">
-  <img src="https://img.shields.io/badge/License-MIT-green.svg?style=flat-square" alt="MIT License">
+  <img src="https://img.shields.io/badge/License-AGPL%20v3-blue.svg?style=flat-square" alt="AGPL-3.0 License">
 </p>
 
 <p align="center">
@@ -870,10 +870,8 @@ Contributions are welcome — bug reports, feature suggestions, documentation im
 ---
 
 ## License
-
-PasteBin is distributed under the MIT License (`license: MIT` in `package.json`).
-
-You are free to use, modify, distribute, and self-host the project in accordance with the license.
+Copyright (C) 2026 Raihan A. (raihan-rifat07).
+Licensed under the GNU Affero General Public License v3.0 (AGPL-3.0). See LICENSE for the full text.
 
 ---
 
