@@ -3,7 +3,7 @@ services:
     name: pastebin
     runtime: node
     plan: free
-    buildCommand: npm install --omit=dev
+    buildCommand: npm install && npm run build
     startCommand: node server.js
     healthCheckPath: /api/v1/system/health
     envVars:

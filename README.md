@@ -83,7 +83,7 @@ The banner above (`docs/banner.png`) is the project's hero art. There is no live
 
 ## Overview
 
-**PasteBin** (v2.0.1) is a self-hosted paste management and code-sharing platform built for developers, engineering teams, and infrastructure enthusiasts.
+**PasteBin** (v2.1.0) is a self-hosted paste management and code-sharing platform built for developers, engineering teams, and infrastructure enthusiasts.
 
 It provides a unified environment for creating, managing, securing, discovering, and sharing text-based content — from simple text snippets to encrypted configuration files. It combines a modern web experience, a developer-friendly REST API, and a standalone command-line interface into one lightweight application.
 
@@ -94,7 +94,7 @@ Unlike hosted paste services, PasteBin gives you control over your application, 
 | Component | Technology |
 |---|---|
 | Backend | Node.js 20+ + Express |
-| Frontend | HTML, CSS, Vanilla JavaScript (ES modules, no build step) |
+| Frontend | React 19 + Vite + TypeScript (TSX, one component per file) |
 | Database | SQLite via `better-sqlite3` |
 | Encryption | Client-side AES-256-GCM |
 | API | Versioned REST API (`/api/v1`) + standalone CLI |
@@ -114,10 +114,12 @@ Unlike hosted paste services, PasteBin gives you control over your application, 
 | Fork | Duplicate an existing paste |
 | Revisions | Up to 50 previous versions preserved |
 | Restore | Restore an earlier revision |
-| Expiration | Automatic expiry — presets from `10m` to `1y` or `never` |
+| Expiration | Automatic expiry — presets from `5m` to `1y` or `never` |
 | Custom slugs | Custom paste URLs |
 | Visibility | Public, unlisted, and encrypted |
 | Burn after read | One-time paste consumption |
+| Open discussion | PrivateBin-style comments per paste (encrypted on encrypted pastes) |
+| File attachment | One file per paste, up to 10 MB (encrypted on encrypted pastes) |
 | Password protection | Password-based access protection |
 | Raw content | Plain-text retrieval (`/raw/:id`, `/api/v1/paste/:id/raw`) |
 | Download | Download paste content (`/dl/:id`) |
@@ -154,10 +156,10 @@ Unlike hosted paste services, PasteBin gives you control over your application, 
 
 | Feature | Details |
 |---|---|
-| Frontend | Dependency-free, native JavaScript ES modules — no build step |
+| Frontend | React 19 + Vite + TypeScript, senior folder structure, one component per file |
 | Navigation | Floating nav — New paste, Explore, My pastes, Bridge, Docs, Command palette, Themes |
 | Action bar | Context-aware — editor actions vs. viewer actions (copy, raw, download, fork, edit, history, delete) |
-| Editor | Drag-and-drop files, live byte counter, tab-to-indent, keyboard shortcuts, searchable language selector |
+| Editor | Drag-and-drop files, live byte counter, tab-to-indent, keyboard shortcuts, searchable language selector, discussion toggle, file attachment |
 | Workspace | Browser-local paste history, delete-token management, export/import history |
 | Themes | Light and dark, responsive mobile interface |
 | Command palette | `Ctrl + K` / `Cmd + K` |
@@ -232,6 +234,9 @@ Error:
 | GET | `/api/v1/paste/:id/meta` | Retrieve metadata |
 | POST | `/api/v1/paste/:id/view` | Read content (`{ password? }`) |
 | GET | `/api/v1/paste/:id/raw` | Raw content |
+| GET | `/api/v1/paste/:id/comments` | List discussion comments (`X-Paste-Password?`) |
+| POST | `/api/v1/paste/:id/comments` | Post a comment (`{ content, password? }`) |
+| GET | `/api/v1/paste/:id/attachment` | Download attachment (`X-Paste-Password?`) |
 | PUT | `/api/v1/paste/:id` | Update paste (`{ delete_token, ... }`) |
 | DELETE | `/api/v1/paste/:id` | Delete paste (`{ delete_token }`) |
 | POST | `/api/v1/paste/:id/fork` | Fork paste |
@@ -259,7 +264,9 @@ curl -X POST "http://localhost:3000/api/v1/paste" \
   -d '{"content": "Hello PasteBin", "title": "Hello", "visibility": "public", "expire": "1d"}'
 ```
 
-Request fields: `content` (required), `title?`, `language?`, `visibility?` (`public` / `unlisted` / `encrypted`), `password?`, `burn_after_read?`, `expire?`, `slug?`.
+Request fields: `content` (required), `title?`, `language?`, `visibility?` (`public` / `unlisted` / `encrypted`), `password?`, `burn_after_read?`, `discussion?`, `attachment?` (`{ filename, mime, data }` with base64 `data`, max 10 MB), `expire?` (`5m` … `1y`, `never`), `slug?`.
+
+`discussion: true` enables PrivateBin-style comments; it cannot be combined with `burn_after_read`. On encrypted pastes, comment content must be a `paste-encrypted:v1` envelope and the attachment bytes must be client-encrypted with the paste key (filename/mime embedded in the encrypted payload, so meta returns `attachment_filename: null`). Paste meta also carries `discussion`, `comment_count`, `has_attachment`, `attachment_filename`, `attachment_mime` and `attachment_size`.
 
 Example response:
 
@@ -573,10 +580,19 @@ npm install
 cp .env.example .env
 ```
 
-### Start the application
+### Build the frontend and start
 
 ```bash
-npm start
+npm run build   # type-check + Vite build into dist/
+npm start       # Express serves the API and dist/
+```
+
+For frontend development, run the API and Vite side by side (Vite proxies
+`/api`, `/raw` and `/dl` to Express on port 3000):
+
+```bash
+npm run dev:server   # terminal 1: Express with --watch
+npm run dev          # terminal 2: Vite on http://localhost:5173
 ```
 
 Open:
@@ -671,6 +687,7 @@ Then verify paste creation, retrieval, and ownership operations through the API 
 | `PASTEBIN_DEV_KEY` | Empty | External bridge developer key |
 | `MAX_PASTE_BYTES` | `1048576` | Default paste size (1 MB) |
 | `MAX_AUTH_PASTE_BYTES` | `5242880` | Authenticated paste size (5 MB) |
+| `MAX_ATTACHMENT_BYTES` | `10485760` | Attachment size limit (10 MB) |
 | `RATE_READ_PER_MIN` | `240` | Read request limit |
 | `RATE_WRITE_PER_MIN` | `30` | Write request limit |
 | `RATE_BRIDGE_PER_MIN` | `20` | Bridge request limit |
@@ -684,10 +701,10 @@ PasteBin/
 ├── api/
 │   └── index.js            # Vercel serverless entry
 ├── server.js               # Entry point (node server.js)
-├── src/
-│   ├── app.js              # Express app, middleware, mounts
-│   ├── db.js               # SQLite (better-sqlite3)
-│   ├── paste-service.js    # Paste CRUD, revisions, expiry
+├── server/                 # Express backend (CommonJS)
+│   ├── app.js              # Express app, middleware, mounts, serves dist/
+│   ├── db.js               # SQLite (better-sqlite3) + migrations
+│   ├── paste-service.js    # Paste CRUD, comments, attachments, revisions
 │   ├── import.js           # Paste import
 │   ├── languages.js        # 96-language catalog + detection
 │   ├── helpers.js
@@ -697,16 +714,31 @@ PasteBin/
 │   │   ├── auth.js
 │   │   └── rateLimiter.js
 │   └── routes/
-│       ├── paste.js        # /api/v1/paste/*
+│       ├── paste.js        # /api/v1/paste/* (+ comments, attachment)
 │       ├── files.js        # /raw, /dl, /p/:id/*
 │       ├── meta.js         # languages, expiry, detect, system
 │       └── bridge.js       # /api/v1/bridge/pastebin/*
-├── public/
-│   ├── index.html
-│   ├── css/
-│   ├── js/                 # views, components, lib (ES modules)
+├── src/                    # React + Vite + TypeScript frontend
+│   ├── main.tsx            # Entry (theme, toasts)
+│   ├── App.tsx             # Route table
+│   ├── pages/              # Home, Paste, Edit, Explore, Account, Bridge, Docs
+│   ├── features/
+│   │   ├── editor/         # Editor, EncryptionPanel, AttachmentField
+│   │   └── paste/          # Header, Content, Comments, Attachment, Revisions
+│   ├── components/
+│   │   ├── ui/             # Icon, Dropdown, PasteList
+│   │   └── layout/         # Navbar, ActionBar, CommandPalette
+│   ├── lib/                # crypto, router, store, theme, render, format
+│   ├── services/api.ts     # Typed API client
+│   ├── hooks/
+│   ├── types/
+│   └── styles/style.css
+├── public/                 # Copied into dist/ by Vite
 │   ├── vendor/             # sileo-toast, gooey-search-tabs
 │   └── favicon.svg
+├── index.html              # Vite entry page
+├── vite.config.ts          # Build + dev proxy to Express
+├── tsconfig.json
 ├── cli/
 │   └── pastebin.js         # Standalone CLI (bin: pastebin)
 ├── data/                   # SQLite data dir (gitignored, .gitkeep)
@@ -718,7 +750,7 @@ PasteBin/
 ├── render.yaml
 ├── vercel.json
 ├── .env.example
-├── package.json            # version 2.0.1
+├── package.json            # version 2.1.0
 └── README.md
 ```
 

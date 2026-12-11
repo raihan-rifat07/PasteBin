@@ -1,23 +1,30 @@
 {
   "name": "pastebin",
-  "version": "2.0.1",
-  "description": "Self-hosted pastebin with end-to-end encryption, burn-after-read, revisions, forks, a REST API, a CLI and a pastebin.com bridge",
+  "version": "2.1.0",
+  "description": "Self-hosted pastebin with end-to-end encryption, burn-after-read, open discussion, file attachments, revisions, forks, a REST API, a CLI and a pastebin.com bridge",
   "main": "server.js",
   "bin": {
     "pastebin": "cli/pastebin.js"
   },
   "scripts": {
+    "dev": "vite",
+    "dev:server": "node --watch server.js",
+    "build": "tsc --noEmit && vite build",
     "start": "node server.js",
-    "dev": "node --watch server.js",
     "cli": "node cli/pastebin.js"
   },
   "dependencies": {
     "better-sqlite3": "^11.3.0",
     "compression": "^1.7.4",
     "cors": "^2.8.5",
+    "dompurify": "^3.2.0",
     "express": "^4.19.0",
     "express-rate-limit": "^7.4.0",
-    "gooey-toast": "latest"
+    "gooey-toast": "latest",
+    "highlight.js": "^11.11.0",
+    "marked": "^15.0.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
   },
   "engines": {
     "node": "22.x"
@@ -31,5 +38,13 @@
     "vercel"
   ],
   "author": "raihan07",
-  "license": "AGPL-3.0"
+  "license": "AGPL-3.0",
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@vitejs/plugin-react": "^4.4.0",
+    "typescript": "^5.8.0",
+    "vite": "^6.3.0"
+  }
 }

@@ -1,7 +1,7 @@
 "use strict";
 
-const app = require("./src/app");
-const { sweepExpired } = require("./src/paste-service");
+const app = require("./server/app");
+const { sweepExpired } = require("./server/paste-service");
 
 const PORT = process.env.PORT || 3000;
 const SWEEP_INTERVAL_MS = 15 * 60 * 1000;

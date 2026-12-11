@@ -3,10 +3,14 @@
   "functions": {
     "api/index.js": {
       "maxDuration": 15,
-      "includeFiles": "{src,public}/**"
+      "includeFiles": "{server,dist}/**"
     }
   },
   "rewrites": [
-    { "source": "/(.*)", "destination": "/api/index.js" }
-  ]
+    {
+      "source": "/(.*)",
+      "destination": "/api/index.js"
+    }
+  ],
+  "buildCommand": "npm run build"
 }
